@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIT CampusBite | Smart Campus Ordering</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">🍔 MIT CampusBite</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#student">Student</a>
+        <a href="#menu">Food</a>
+        <a href="#stationery">Stationery</a>
+        <a href="#printing">Xerox</a>
+        <a href="#cart">Cart <span id="cart-count">0</span></a>
+        <a href="#orders">My Orders</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Welcome to MIT CampusBite</h1>
+        <h2>Your Campus. Your Order. Your Convenience.</h2>
+        <p>Order food, stationery and printouts without waiting in queues.</p>
+        <a href="#menu" class="btn">Start Ordering</a>
+    </div>
+</section>
+
+<!-- STUDENT DETAILS -->
+<section class="section" id="student">
+    <h2>Student Information</h2>
+    <div class="student-form">
+        <input id="student-name" type="text"
+               placeholder="Enter Student Name" required>
+
+        <input id="student-usn" type="text"
+               placeholder="Enter Student USN" required>
+
+        <select id="department" required>
+            <option value="">Select Department</option>
+            <option>CSE</option>
+            <option>ISE</option>
+            <option>ECE</option>
+            <option>EEE</option>
+            <option>Mechanical</option>
+            <option>Civil</option>
+            <option>AI & ML</option>
+            <option>Other</option>
+        </select>
+
+        <select id="room-number" required>
+            <option value="">Select Room Number</option>
+        </select>
+
+        <button onclick="saveStudent()">Save Student Details</button>
+        <p id="student-message"></p>
+    </div>
+</section>
+
+<!-- FOOD MENU -->
+<section class="section" id="menu">
+    <h2>🍽️ Food Ordering</h2>
+    <p>Choose your favourite food.</p>
+
+    <div class="categories">
+        <button onclick="showCategory('all')">All</button>
+        <button onclick="showCategory('Breakfast')">Breakfast</button>
+        <button onclick="showCategory('South Indian')">South Indian</button>
+        <button onclick="showCategory('North Indian')">North Indian</button>
+        <button onclick="showCategory('Lunch')">Lunch</button>
+        <button onclick="showCategory('Fast Food')">Fast Food</button>
+        <button onclick="showCategory('Snacks')">Snacks</button>
+        <button onclick="showCategory('Drinks')">Juice & Coffee</button>
+    </div>
+
+    <div class="product-grid" id="food-list"></div>
+</section>
+
+<!-- STATIONERY -->
+<section class="section" id="stationery">
+    <h2>📚 Stationery Store</h2>
+    <p>Order your college essentials.</p>
+    <div class="product-grid" id="stationery-list"></div>
+</section>
+
+<!-- PRINTING -->
+<section class="section" id="printing">
+    <h2>🖨️ Xerox & Printing Services</h2>
+
+    <div class="print-box">
+        <label>Upload your document (PDF or image)</label>
+        <input type="file" id="print-file"
+               accept=".pdf,.jpg,.jpeg,.png">
+
+        <label>Number of copies</label>
+        <input type="number" id="copies" value="1" min="1">
+
+        <label>Printing type</label>
+        <select id="print-type">
+            <option value="bw">Black & White (₹2/page)</option>
+            <option value="color">Colour (₹10/page)</option>
+        </select>
+
+        <label>Number of pages</label>
+        <input type="number" id="pages" value="1" min="1">
+
+        <button onclick="addPrintOrder()">Add Printing to Cart</button>
+
+        <p id="print-message"></p>
+    </div>
+</section>
+
+<!-- CART -->
+<section class="section" id="cart">
+    <h2>🛒 Your Cart</h2>
+
+    <div id="cart-items">
+        <p>Your cart is empty.</p>
+    </div>
+
+    <h3>Total Amount: ₹<span id="total">0</span></h3>
+
+    <button class="checkout-btn" onclick="placeOrder()">
+        Confirm & Book Order
+    </button>
+</section>
+
+<!-- SUCCESS MESSAGE -->
+<section class="success-section" id="success" hidden>
+    <h2>🎉 Order Booked Successfully!</h2>
+    <p id="success-message"></p>
+    <p>Estimated delivery: Within 10 minutes.</p>
+    <p>Thank you for using MIT CampusBite!</p>
+    <button onclick="goToOrders()">View My Orders</button>
+</section>
+
+<!-- ORDER HISTORY -->
+<section class="section" id="orders">
+    <h2>📦 My Orders & Order History</h2>
+    <div id="order-history">
+        <p>No orders placed yet.</p>
+    </div>
+</section>
+
+<footer>
+    <h3>MIT CampusBite</h3>
+    <p>Smart College Canteen & Campus Pre-Ordering System</p>
+    <p>© 2026 MIT CampusBite. All Rights Reserved.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
